@@ -58,4 +58,3 @@ class DailyLogCreated implements ShouldBroadcastNow
         ];
     }
 }
-

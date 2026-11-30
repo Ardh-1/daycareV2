@@ -60,4 +60,3 @@ class SessionNoteCreated implements ShouldBroadcastNow
         ];
     }
 }
-

@@ -77,4 +77,3 @@ it('dispatches SessionNoteCreated when parent sends a note via temporary link', 
 
     Event::assertDispatched(SessionNoteCreated::class, fn (SessionNoteCreated $e): bool => $e->sessionId === $session->id && $e->recipient === 'caregiver');
 });
-
