@@ -1,0 +1,70 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Nunito', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --color-cream-50: #FFFDF9;
+    --color-cream-100: #FFF8EE;
+    --color-cream-200: #FDEFD9;
+
+    --color-peach-50: #FFF4EE;
+    --color-peach-100: #FFE4D6;
+    --color-peach-200: #FFC8AD;
+    --color-peach-300: #FFA57D;
+    --color-peach-400: #FF8552;
+    --color-peach-500: #F26A3D;
+    --color-peach-600: #D95328;
+    --color-peach-700: #B4401C;
+    --color-peach-800: #8F3318;
+
+    --color-mint-50: #F0FBF6;
+    --color-mint-100: #D9F5E8;
+    --color-mint-200: #B4EBD2;
+    --color-mint-300: #80DBB5;
+    --color-mint-400: #4EC496;
+    --color-mint-500: #31A87C;
+    --color-mint-600: #248763;
+    --color-mint-700: #1E6B50;
+    --color-mint-800: #195540;
+
+    --color-sky-50: #F0F8FF;
+    --color-sky-100: #DCEFFF;
+    --color-sky-200: #B9DFFF;
+    --color-sky-300: #87C7FF;
+    --color-sky-400: #57AEFA;
+    --color-sky-500: #3491E8;
+    --color-sky-600: #2273C6;
+    --color-sky-700: #1D5C9F;
+    --color-sky-800: #1B4B80;
+
+    --color-lavender-50: #F7F4FF;
+    --color-lavender-100: #EDE6FF;
+    --color-lavender-200: #D9CCFF;
+    --color-lavender-300: #BEA6FF;
+    --color-lavender-400: #9E7DF5;
+    --color-lavender-500: #825CE6;
+    --color-lavender-600: #6B44CC;
+    --color-lavender-700: #5635A6;
+    --color-lavender-800: #452B85;
+
+    --color-butter-50: #FFFDF0;
+    --color-butter-100: #FFF8CC;
+    --color-butter-200: #FFEE99;
+    --color-butter-300: #FFE066;
+    --color-butter-400: #F7CA36;
+    --color-butter-500: #DDA814;
+    --color-butter-600: #B6830C;
+    --color-butter-700: #8F640D;
+    --color-butter-800: #724F12;
+}
+
+@layer base {
+    body {
+        background-color: var(--color-cream-50);
+        color: #3B3540;
+    }
+}
