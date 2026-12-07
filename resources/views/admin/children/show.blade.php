@@ -13,6 +13,16 @@
                         {{ $child->is_active ? 'Nonaktifkan' : 'Aktifkan Kembali' }}
                     </button>
                 </form>
+                @if (! $child->is_active)
+                    <form method="POST" action="{{ route('admin.children.destroy', $child) }}"
+                          onsubmit="return confirm({{ \Illuminate\Support\Js::from("Hapus permanen data {$child->displayName()} beserta seluruh riwayat sesi & tagihannya? Tindakan ini tidak dapat dibatalkan.") }})">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="px-4 py-2 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white text-sm font-bold transition cursor-pointer">
+                            🗑️ Hapus Permanen
+                        </button>
+                    </form>
+                @endif
             </div>
         </div>
 

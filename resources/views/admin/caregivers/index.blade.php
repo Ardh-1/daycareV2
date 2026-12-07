@@ -31,15 +31,23 @@
                                 <p class="text-xs text-gray-500 mt-0.5">✉️ {{ $cg->email }} @if($cg->phone) · 📞 {{ $cg->phone }} @endif</p>
                             </div>
 
-                            <div class="flex items-center gap-1.5">
+                            <div class="flex flex-wrap items-center justify-end gap-1.5">
                                 <a href="{{ route('admin.caregivers.edit', $cg) }}" class="px-3 py-1.5 rounded-xl bg-peach-50 hover:bg-peach-100 text-peach-800 text-xs font-bold">
                                     Edit
                                 </a>
                                 <form method="POST" action="{{ route('admin.caregivers.toggle-active', $cg) }}">
                                     @csrf
                                     @method('PATCH')
-                                    <button type="submit" class="px-3 py-1.5 rounded-xl {{ $cg->is_active ? 'bg-rose-50 hover:bg-rose-100 text-rose-700' : 'bg-mint-100 hover:bg-mint-200 text-mint-800' }} text-xs font-bold cursor-pointer">
+                                    <button type="submit" class="px-3 py-1.5 rounded-xl {{ $cg->is_active ? 'bg-amber-50 hover:bg-amber-100 text-amber-800' : 'bg-mint-100 hover:bg-mint-200 text-mint-800' }} text-xs font-bold cursor-pointer">
                                         {{ $cg->is_active ? 'Nonaktifkan' : 'Aktifkan' }}
+                                    </button>
+                                </form>
+                                <form method="POST" action="{{ route('admin.caregivers.destroy', $cg) }}"
+                                      onsubmit="return confirm({{ \Illuminate\Support\Js::from("Hapus permanen akun caregiver {$cg->name}? Anak yang ditugaskan akan dilepas penugasannya.") }})">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="px-3 py-1.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-xs font-bold transition cursor-pointer">
+                                        Hapus
                                     </button>
                                 </form>
                             </div>

@@ -12,6 +12,7 @@ use App\Models\User;
 use App\Support\RealtimeBroadcaster;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\View\View;
 
@@ -98,6 +99,25 @@ class CaregiverController extends Controller
         $statusText = $caregiver->is_active ? 'diaktifkan' : 'dinonaktifkan';
 
         return back()->with('success', "Akun {$caregiver->name} berhasil {$statusText}.");
+    }
+
+    public function destroy(User $caregiver): RedirectResponse
+    {
+        abort_unless($caregiver->isCaregiver(), 404);
+
+        $caregiverId = $caregiver->id;
+        $caregiverName = $caregiver->name;
+
+        DB::transaction(function () use ($caregiver, $caregiverId): void {
+            DB::table('sessions')->where('user_id', $caregiverId)->delete();
+            $caregiver->delete();
+        });
+
+        RealtimeBroadcaster::dispatch(new ChildUpdated(0, 'reassigned', [$caregiverId]));
+
+        return redirect()
+            ->route('admin.caregivers.index')
+            ->with('success', "Akun caregiver {$caregiverName} berhasil dihapus.");
     }
 
     public function assignChildren(Request $request, User $caregiver): RedirectResponse

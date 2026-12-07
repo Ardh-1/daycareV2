@@ -25,6 +25,7 @@ Route::middleware(['auth', 'role:admin'])
         Route::get('/children/{child}/edit', [AdminChildController::class, 'edit'])->name('children.edit');
         Route::put('/children/{child}', [AdminChildController::class, 'update'])->name('children.update');
         Route::patch('/children/{child}/toggle-active', [AdminChildController::class, 'toggleActive'])->name('children.toggle-active');
+        Route::delete('/children/{child}', [AdminChildController::class, 'destroy'])->name('children.destroy');
         Route::get('/children/{child}/logs', [AdminChildController::class, 'logs'])->name('children.logs');
         Route::get('/children/{child}/invoices', [AdminChildController::class, 'invoices'])->name('children.invoices');
         Route::get('/children/{child}/notes', [AdminChildController::class, 'notes'])->name('children.notes');
@@ -44,6 +45,7 @@ Route::middleware(['auth', 'role:admin'])
         Route::get('/caregivers/{caregiver}/edit', [CaregiverController::class, 'edit'])->name('caregivers.edit');
         Route::put('/caregivers/{caregiver}', [CaregiverController::class, 'update'])->name('caregivers.update');
         Route::patch('/caregivers/{caregiver}/toggle-active', [CaregiverController::class, 'toggleActive'])->name('caregivers.toggle-active');
+        Route::delete('/caregivers/{caregiver}', [CaregiverController::class, 'destroy'])->name('caregivers.destroy');
         Route::put('/caregivers/{caregiver}/assign', [CaregiverController::class, 'assignChildren'])->name('caregivers.assign');
 
         Route::get('/invoices', [InvoiceController::class, 'index'])->name('invoices.index');

@@ -146,8 +146,19 @@
                                 </button>
                             </form>
                         @else
-                            <div class="w-full py-2.5 rounded-2xl bg-gray-100 text-gray-500 font-bold text-xs text-center">
-                                Anak Nonaktif
+                            <div class="flex items-center gap-2">
+                                <div class="flex-1 py-2.5 rounded-2xl bg-gray-100 text-gray-500 font-bold text-xs text-center">
+                                    Anak Nonaktif
+                                </div>
+                                <form method="POST" action="{{ route('admin.children.destroy', $child) }}"
+                                      onsubmit="return confirm({{ \Illuminate\Support\Js::from("Hapus permanen data {$child->displayName()} beserta seluruh riwayat sesi & tagihannya? Tindakan ini tidak dapat dibatalkan.") }})">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit"
+                                            class="px-3.5 py-2.5 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-extrabold text-xs shadow-xs transition cursor-pointer">
+                                        🗑️ Hapus
+                                    </button>
+                                </form>
                             </div>
                         @endif
 

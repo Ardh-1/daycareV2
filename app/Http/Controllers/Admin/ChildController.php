@@ -237,6 +237,44 @@ class ChildController extends Controller
         return back()->with('success', "{$child->displayName()} berhasil {$statusText}.");
     }
 
+    public function destroy(Child $child): RedirectResponse
+    {
+        if ($child->is_active) {
+            return back()->with('error', 'Hanya anak dengan status nonaktif yang dapat dihapus.');
+        }
+
+        if ($child->activeSession()->exists()) {
+            return back()->with('error', 'Tidak dapat menghapus anak yang sedang berada dalam sesi aktif.');
+        }
+
+        $childId = $child->id;
+        $caregiverId = $child->caregiver_id;
+        $displayName = $child->displayName();
+
+        $photoPaths = $child->dailyLogs()
+            ->whereNotNull('daily_logs.photo_path')
+            ->pluck('daily_logs.photo_path')
+            ->all();
+
+        if ($child->photo_path !== null) {
+            $photoPaths[] = $child->photo_path;
+        }
+
+        DB::transaction(function () use ($child): void {
+            $child->delete();
+        });
+
+        if ($photoPaths !== []) {
+            Storage::disk('public')->delete($photoPaths);
+        }
+
+        RealtimeBroadcaster::dispatch(new ChildUpdated($childId, 'deleted', [$caregiverId]));
+
+        return redirect()
+            ->route('admin.children.index', ['status' => 'inactive'])
+            ->with('success', "Data {$displayName} berhasil dihapus permanen.");
+    }
+
     public function logs(Request $request, Child $child): View
     {
         $date = (string) $request->string('date', now()->toDateString());
